@@ -1,0 +1,11 @@
+.idea/
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+playwright.auth/
+.env
+.env.local
+*.local
+# local reading aid for the build plan, not part of the framework
+docs/

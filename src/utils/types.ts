@@ -24,7 +24,7 @@ export interface Article extends ArticleInput {
   slug: string;
   createdAt: string;
   updatedAt: string;
-  favorited: boolean;
+  favorite: boolean;
   favoritesCount: number;
   author: Profile;
 }
@@ -34,4 +34,10 @@ export interface Comment {
   body: string;
   createdAt: string;
   author: Profile;
+}
+
+export interface RegisterInput {
+  username: string;
+  email: string;
+  password: string;
 }

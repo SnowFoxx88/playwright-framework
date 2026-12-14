@@ -1,47 +1,30 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { request, test } from '@playwright/test';
-import { env } from '../src/utils/env';
-import { logger } from '../src/utils/logger';
+import { env } from '@/utils/env';
+import { logger } from '@/utils/logger';
+import { AuthApi } from '@/api/auth.api';
+import { HttpClient } from '@/api/http-client';
 
 const AUTH_STATE_FILE = 'playwright.auth/user.json';
 const TOKEN_STORAGE_KEY = 'jwtToken';
 
 async function loginOrRegister(): Promise<string> {
   const context = await request.newContext({ baseURL: env.API_URL });
+  const authApi = new AuthApi(new HttpClient(context));
+
   try {
-    const login = await context.post('users/login', {
-      data: {
-        user: {
-          email: env.E2E_EMAIL,
-          password: env.E2E_PASSWORD,
-        },
-      },
+    const login = await authApi.login(env.E2E_EMAIL, env.E2E_PASSWORD);
+    logger.info('Test account logged in');
+    return login.token;
+  } catch {
+    const login = await authApi.register({
+      username: env.E2E_USERNAME,
+      email: env.E2E_EMAIL,
+      password: env.E2E_PASSWORD,
     });
-
-    if (login.ok()) {
-      const body = await login.json();
-      logger.info('Test account logged in');
-      return body.user.token;
-    }
-
-    const register = await context.post('users', {
-      data: {
-        user: {
-          username: env.E2E_USERNAME,
-          email: env.E2E_EMAIL,
-          password: env.E2E_PASSWORD,
-        },
-      },
-    });
-
-    if (!register.ok()) {
-      throw new Error(`Register failed: ${register.status()} ${await register.text()}`);
-    }
-
-    const body = await register.json();
     logger.info('Test account registered');
-    return body.user.token;
+    return login.token;
   } finally {
     await context.dispose();
   }

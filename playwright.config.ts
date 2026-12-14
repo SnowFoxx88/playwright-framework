@@ -27,7 +27,7 @@ export default defineConfig({
     },
     {
       name: 'ui',
-      testDir: './tests/e2e',
+      testDir: './tests/uiui',
       use: {
         ...devices['Desktop Chrome'],
         storageState: 'playwright.auth/user.json',

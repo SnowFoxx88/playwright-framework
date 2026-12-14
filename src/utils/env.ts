@@ -7,7 +7,10 @@ dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 const envSchema = z.object({
   BASE_URL: z.url().default('https://conduit.bondaracademy.com'),
-  API_URL: z.url().default('https://conduit-api.bondaracademy.com/api'),
+  API_URL: z.url().default('https://conduit-api.bondaracademy.com/api/'),
+  E2E_USERNAME: z.string().min(3),
+  E2E_EMAIL: z.email(),
+  E2E_PASSWORD: z.string().min(8),
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -21,9 +21,18 @@ export default defineConfig({
   },
   projects: [
     {
+      name: 'setup',
+      testDir: './tests',
+      testMatch: 'auth.setup.ts',
+    },
+    {
       name: 'ui',
       testDir: './tests/e2e',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright.auth/user.json',
+      },
+      dependencies: ['setup'],
     },
     {
       name: 'api',

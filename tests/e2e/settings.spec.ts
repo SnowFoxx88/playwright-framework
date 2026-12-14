@@ -1,9 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@/fixtures/test-fixtures';
 
 test.describe('Settings', () => {
-  test('authenticated user can open settings @smoke', async ({ page }) => {
-    await page.goto('/settings');
+  test('authenticated user can open settings @smoke', async ({ settingsPage }) => {
+    await settingsPage.open();
 
-    await expect(page.getByRole('heading', { name: 'Your Settings' })).toBeVisible();
+    await expect(settingsPage.heading).toBeVisible();
   });
 });

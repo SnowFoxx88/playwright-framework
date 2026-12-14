@@ -1,8 +1,8 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@/fixtures/test-fixtures';
 
-test('home page shows the conduit banner', async ({ page }) => {
-  await page.goto('/');
+test('home page shows the conduit banner', async ({ homePage }) => {
+  await homePage.open();
 
-  await expect(page).toHaveTitle(/Conduit/i);
-  await expect(page.getByRole('heading', { level: 1, name: 'conduit' })).toBeVisible();
+  await expect(homePage.bannerHeading).toBeVisible();
+  await expect(homePage.articleCards.first()).toBeVisible();
 });

@@ -106,7 +106,6 @@ Husky runs `lint-staged` on pre-commit, applying ESLint and Prettier to staged f
 │   ├── auth.setup.ts # Setup project: logs in / registers and writes storage state
 │   ├── api/          # API specs
 │   └── ui/           # UI specs
-├── docs/             # Build plan and design notes
 ├── playwright.config.ts
 ├── tsconfig.json
 └── eslint.config.mjs

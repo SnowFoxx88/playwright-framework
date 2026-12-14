@@ -24,7 +24,7 @@ export interface Article extends ArticleInput {
   slug: string;
   createdAt: string;
   updatedAt: string;
-  favorite: boolean;
+  favorited: boolean;
   favoritesCount: number;
   author: Profile;
 }

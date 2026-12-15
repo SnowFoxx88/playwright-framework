@@ -16,7 +16,7 @@ export class HomePage {
   }
 
   @step('Open home page')
-  async open(): Promise<void> {
+  async open() {
     await this.page.goto(Routes.home);
   }
 }

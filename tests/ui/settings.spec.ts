@@ -14,4 +14,16 @@ test.describe('Settings', () => {
     await expect(page).toHaveURL('/');
     await expect(header.signInLink).toBeVisible();
   });
+
+  test('user can update the bio and see it on the profile', async ({
+    settingsPage,
+    profilePage,
+  }) => {
+    const newBio = `Framework bio ${Date.now()}`;
+
+    await settingsPage.open();
+    await settingsPage.updateBio(newBio);
+
+    await expect(profilePage.bio).toHaveText(newBio);
+  });
 });

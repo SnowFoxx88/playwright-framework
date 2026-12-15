@@ -16,12 +16,12 @@ export class LoginPage {
   }
 
   @step('Open login page')
-  async open(): Promise<void> {
+  async open() {
     await this.page.goto(Routes.login);
   }
 
   @step('Sign in process')
-  async signIn(email: string, password: string): Promise<void> {
+  async signIn(email: string, password: string) {
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
     await this.signInButton.click();

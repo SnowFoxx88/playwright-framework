@@ -22,12 +22,12 @@ export class ArticlePage {
   }
 
   @step('Open article page')
-  async open(slug: string): Promise<void> {
+  async open(slug: string) {
     await this.page.goto(Routes.article(slug));
   }
 
   @step('Add comment')
-  async addComment(text: string): Promise<void> {
+  async addComment(text: string) {
     await this.commentInput.fill(text);
     await this.postCommentButton.click();
   }

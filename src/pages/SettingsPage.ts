@@ -18,17 +18,17 @@ export class SettingsPage {
   }
 
   @step('Open settings page')
-  async open(): Promise<void> {
+  async open() {
     await this.page.goto(Routes.settings);
   }
 
   @step('update bio')
-  async updateBio(bio: string): Promise<void> {
+  async updateBio(bio: string) {
     await this.bioInput.fill(bio);
     await this.saveButton.click();
   }
 
-  async logout(): Promise<void> {
+  async logout() {
     await this.logoutButton.click();
   }
 }

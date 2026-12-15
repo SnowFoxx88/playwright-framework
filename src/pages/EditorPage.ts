@@ -21,12 +21,12 @@ export class EditorPage {
   }
 
   @step('Open editor page')
-  async open(): Promise<void> {
+  async open() {
     await this.page.goto(Routes.editor);
   }
 
   @step('Publish articles')
-  async publish(article: ArticleInput): Promise<void> {
+  async publish(article: ArticleInput) {
     await this.titleInput.fill(article.title);
     await this.descriptionInput.fill(article.description);
     await this.bodyInput.fill(article.body);

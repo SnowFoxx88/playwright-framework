@@ -11,13 +11,13 @@ export class HeaderComponent {
   constructor(page: Page) {
     this.page = page;
     this.homeLink = page.getByRole('link', { name: 'Home' });
-    this.signInLink = page.getByRole('link', { name: 'SignIn' });
+    this.signInLink = page.getByRole('link', { name: 'Sign in' });
     this.signUpLink = page.getByRole('link', { name: 'Sign up' });
     this.newArticleLink = page.getByRole('link', { name: 'New Article' });
     this.settingsLink = page.getByRole('link', { name: 'Settings' });
   }
 
-  usernameLink(username: string) {
+  async usernameLink(username: string) {
     return this.page.getByRole('link', { name: username });
   }
 }

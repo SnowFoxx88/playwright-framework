@@ -1,5 +1,6 @@
 import { Routes } from '@/utils/routes';
 import { Locator, Page } from '@playwright/test';
+import { step } from '@/utils/stepDecorator';
 
 export class LoginPage {
   readonly page: Page;
@@ -17,6 +18,7 @@ export class LoginPage {
     await this.page.goto(Routes.login);
   }
 
+  @step('Sign in process')
   async signIn(email: string, password: string): Promise<void> {
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);

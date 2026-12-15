@@ -27,6 +27,7 @@ interface ApiFixtures {
     auth: AuthApi;
     articles: ArticlesApi;
   };
+  cleanup: { track: (slug: string) => void };
 }
 
 interface WorkerFixtures {
@@ -80,6 +81,23 @@ export const test = base.extend<PageFixtures & ApiFixtures, WorkerFixtures>({
       await use({ auth: new AuthApi(http), articles: new ArticlesApi(http) });
     } finally {
       await context.dispose();
+    }
+  },
+  cleanup: async ({ api }, use) => {
+    const slugs: string[] = [];
+
+    await use({
+      track: (slug: string) => {
+        slugs.push(slug);
+      },
+    });
+
+    for (const slug of slugs) {
+      try {
+        await api.articles.remove(slug);
+      } catch {
+        // already deleted by the test itself — nothing to clean up
+      }
     }
   },
 });

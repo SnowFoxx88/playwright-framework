@@ -1,5 +1,6 @@
 import { Routes } from '@/utils/routes';
 import { Locator, Page } from '@playwright/test';
+import { step } from '@/utils/stepDecorator';
 
 export class HomePage {
   readonly page: Page;
@@ -14,6 +15,7 @@ export class HomePage {
     this.articleCards = page.locator('.article-preview');
   }
 
+  @step('Open home page')
   async open(): Promise<void> {
     await this.page.goto(Routes.home);
   }

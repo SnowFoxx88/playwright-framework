@@ -1,5 +1,6 @@
 import { Routes } from '@/utils/routes';
 import { Locator, Page } from '@playwright/test';
+import { step } from '@/utils/stepDecorator';
 
 export class ArticlePage {
   readonly page: Page;
@@ -20,10 +21,12 @@ export class ArticlePage {
     this.commentBodies = page.locator('app-article-comment .card-text');
   }
 
+  @step('Open article page')
   async open(slug: string): Promise<void> {
     await this.page.goto(Routes.article(slug));
   }
 
+  @step('Add comment')
   async addComment(text: string): Promise<void> {
     await this.commentInput.fill(text);
     await this.postCommentButton.click();

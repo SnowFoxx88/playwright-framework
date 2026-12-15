@@ -1,6 +1,7 @@
 import { Routes } from '@/utils/routes';
 import { type ArticleInput } from '@/utils/types';
 import { Locator, Page } from '@playwright/test';
+import { step } from '@/utils/stepDecorator';
 
 export class EditorPage {
   readonly page: Page;
@@ -19,10 +20,12 @@ export class EditorPage {
     this.publishButton = page.getByRole('button', { name: 'Publish Article' });
   }
 
+  @step('Open editor page')
   async open(): Promise<void> {
     await this.page.goto(Routes.editor);
   }
 
+  @step('Publish articles')
   async publish(article: ArticleInput): Promise<void> {
     await this.titleInput.fill(article.title);
     await this.descriptionInput.fill(article.description);

@@ -14,6 +14,8 @@ export class LoginPage {
     this.passwordInput = page.getByPlaceholder('Password');
     this.signInButton = page.getByRole('button', { name: 'Sign in' });
   }
+
+  @step('Open login page')
   async open(): Promise<void> {
     await this.page.goto(Routes.login);
   }

@@ -1,5 +1,6 @@
 import { Routes } from '@/utils/routes';
 import { Locator, Page } from '@playwright/test';
+import { step } from '@/utils/stepDecorator';
 
 export class SettingsPage {
   readonly page: Page;
@@ -16,10 +17,12 @@ export class SettingsPage {
     this.logoutButton = page.getByRole('button', { name: 'Or click here to logout.' });
   }
 
+  @step('Open settings page')
   async open(): Promise<void> {
     await this.page.goto(Routes.settings);
   }
 
+  @step('update bio')
   async updateBio(bio: string): Promise<void> {
     await this.bioInput.fill(bio);
     await this.saveButton.click();

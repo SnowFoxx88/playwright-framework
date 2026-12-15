@@ -6,4 +6,12 @@ test.describe('Settings', () => {
 
     await expect(settingsPage.heading).toBeVisible();
   });
+
+  test('user can log out @smoke', async ({ page, settingsPage, header }) => {
+    await settingsPage.open();
+    await settingsPage.logout();
+
+    await expect(page).toHaveURL('/');
+    await expect(header.signInLink).toBeVisible();
+  });
 });

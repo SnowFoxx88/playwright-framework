@@ -27,7 +27,7 @@ export default defineConfig({
     },
     {
       name: 'ui',
-      testDir: './tests/uiui',
+      testDir: './tests/ui',
       use: {
         ...devices['Desktop Chrome'],
         storageState: 'playwright.auth/user.json',
@@ -38,6 +38,7 @@ export default defineConfig({
       name: 'api',
       testDir: './tests/api',
       use: { baseURL: env.API_URL },
+      dependencies: ['setup'],
     },
   ],
 });

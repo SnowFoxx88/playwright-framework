@@ -3,13 +3,11 @@ import { Locator, Page } from '@playwright/test';
 import { step } from '@/utils/stepDecorator';
 
 export class LoginPage {
-  readonly page: Page;
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly signInButton: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(readonly page: Page) {
     this.emailInput = page.getByPlaceholder('Email');
     this.passwordInput = page.getByPlaceholder('Password');
     this.signInButton = page.getByRole('button', { name: 'Sign in' });

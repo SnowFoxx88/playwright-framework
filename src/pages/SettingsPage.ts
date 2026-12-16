@@ -3,14 +3,12 @@ import { Locator, Page } from '@playwright/test';
 import { step } from '@/utils/stepDecorator';
 
 export class SettingsPage {
-  readonly page: Page;
   readonly heading: Locator;
   readonly bioInput: Locator;
   readonly saveButton: Locator;
   readonly logoutButton: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Your Settings' });
     this.bioInput = page.getByPlaceholder('Short bio about you');
     this.saveButton = page.getByRole('button', { name: 'Update Settings' });

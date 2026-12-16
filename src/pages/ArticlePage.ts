@@ -3,7 +3,6 @@ import { Locator, Page } from '@playwright/test';
 import { step } from '@/utils/stepDecorator';
 
 export class ArticlePage {
-  readonly page: Page;
   readonly title: Locator;
   readonly editLink: Locator;
   readonly deleteButton: Locator;
@@ -11,8 +10,7 @@ export class ArticlePage {
   readonly postCommentButton: Locator;
   readonly commentBodies: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(readonly page: Page) {
     this.title = page.getByRole('heading', { level: 1 });
     this.editLink = page.getByRole('link', { name: 'Edit Article' });
     this.deleteButton = page.getByRole('button', { name: 'Delete Article' });

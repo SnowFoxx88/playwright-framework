@@ -19,11 +19,12 @@ export class HttpClient {
     return this.parse('PUT', path, response, schema);
   }
 
-  async delete(path: string): Promise<void> {
+  async delete(path: string) {
     const response = await this.context.delete(path);
     if (!response.ok()) {
       throw new Error(`DELETE ${path} failed with ${response.status()}: ${await response.text()}`);
     }
+    return response;
   }
 
   private async parse<T>(

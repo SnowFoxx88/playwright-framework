@@ -4,15 +4,13 @@ import { Locator, Page } from '@playwright/test';
 import { step } from '@/utils/stepDecorator';
 
 export class EditorPage {
-  readonly page: Page;
   readonly titleInput: Locator;
   readonly descriptionInput: Locator;
   readonly bodyInput: Locator;
   readonly tagsInput: Locator;
   readonly publishButton: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(readonly page: Page) {
     this.titleInput = page.getByPlaceholder('Article Title');
     this.descriptionInput = page.getByPlaceholder("What's this article about?");
     this.bodyInput = page.getByPlaceholder('Write your article (in markdown)');

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build Plan</title>
+    <style>
+      :root {
+        --bg: #fbfbfa;
+        --panel: #ffffff;
+        --ink: #1d1f21;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --accent: #2563eb;
+        --code-bg: #f5f5f4;
+        --ok: #16a34a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 -apple-system,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        font-size: 15px;
+        margin: 0;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+      header .stamp {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      header .progress {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 140px;
+      }
+      header .bar {
+        flex: 1;
+        height: 6px;
+        background: var(--line);
+        border-radius: 99px;
+        overflow: hidden;
+        max-width: 420px;
+      }
+      header .bar > i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--ok);
+        transition: width 0.25s ease;
+      }
+      header .count {
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      button {
+        font: inherit;
+        font-size: 13px;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 7px;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      button:hover {
+        border-color: #cbd5e1;
+        background: #f8fafc;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 0;
+        align-items: start;
+      }
+      nav {
+        position: sticky;
+        top: 49px;
+        height: calc(100vh - 49px);
+        overflow-y: auto;
+        padding: 16px 14px 60px;
+        border-right: 1px solid var(--line);
+        background: var(--panel);
+      }
+      nav input {
+        width: 100%;
+        padding: 7px 10px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        font: inherit;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      nav a {
+        display: block;
+        padding: 3px 8px;
+        border-radius: 6px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      nav a.lvl1 {
+        font-weight: 600;
+        margin-top: 8px;
+      }
+      nav a.lvl2 {
+        color: #4b5563;
+        padding-left: 20px;
+        font-size: 12.5px;
+      }
+      nav a:hover {
+        background: #f1f5f9;
+      }
+      nav a.active {
+        background: #e8f0fe;
+        color: var(--accent);
+      }
+      main {
+        padding: 32px 44px 140px;
+        max-width: 1040px;
+        min-width: 0;
+      }
+      main h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        margin: 56px 0 18px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--line);
+        scroll-margin-top: 70px;
+      }
+      main > h1:first-of-type {
+        margin-top: 8px;
+      }
+      main h2 {
+        font-size: 22px;
+        margin: 38px 0 12px;
+        scroll-margin-top: 70px;
+      }
+      main h3 {
+        font-size: 17px;
+        margin: 30px 0 10px;
+        scroll-margin-top: 70px;
+      }
+      main h4 {
+        font-size: 15px;
+        margin: 22px 0 8px;
+      }
+      main p,
+      main li {
+        max-width: 78ch;
+      }
+      main ul,
+      main ol {
+        padding-left: 22px;
+      }
+      main li {
+        margin: 4px 0;
+      }
+      main code {
+        background: var(--code-bg);
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        font-size: 0.88em;
+      }
+      main pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 14px 16px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      main pre code {
+        background: none;
+        padding: 0;
+        color: inherit;
+        font-size: inherit;
+      }
+      main blockquote {
+        margin: 18px 0;
+        padding: 10px 16px;
+        border-left: 3px solid var(--accent);
+        background: #eff6ff;
+        color: #1e3a8a;
+        border-radius: 0 8px 8px 0;
+      }
+      main blockquote p {
+        margin: 6px 0;
+      }
+      main table {
+        border-collapse: collapse;
+        margin: 18px 0;
+        font-size: 14px;
+        display: block;
+        overflow-x: auto;
+      }
+      main th,
+      main td {
+        border: 1px solid var(--line);
+        padding: 7px 11px;
+        text-align: left;
+        vertical-align: top;
+      }
+      main th {
+        background: #f8fafc;
+      }
+      main hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 40px 0;
+      }
+      main details {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 16px;
+        margin: 16px 0;
+        background: var(--panel);
+      }
+      main summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      main input[type='checkbox'] {
+        width: 15px;
+        height: 15px;
+        margin-right: 7px;
+        vertical-align: -2px;
+        cursor: pointer;
+        accent-color: var(--ok);
+      }
+      main li.task {
+        list-style: none;
+        margin-left: -20px;
+      }
+      main li.task.done > span {
+        opacity: 0.55;
+        text-decoration: line-through;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        padding: 0 8px 10px;
+        line-height: 1.4;
+      }
+      #err {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        padding: 14px 16px;
+        border-radius: 10px;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          display: none;
+        }
+        main {
+          padding: 20px 18px 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Build Plan</h1>
+      <span class="stamp" id="stamp">loading…</span>
+      <div class="progress">
+        <div class="bar"><i id="bar"></i></div>
+        <span class="count" id="count">0 / 0</span>
+      </div>
+      <button id="reload" title="Re-read docs/BUILD-PLAN.md">Reload</button>
+      <button id="reset" title="Clear local checkboxes">Reset boxes</button>
+    </header>
+
+    <div class="layout">
+      <nav>
+        <input id="search" type="search" placeholder="Filter sections…  (press /)" />
+        <div id="toc"></div>
+        <p class="note">
+          Checkboxes are local only — stored in this browser, not written to the file.
+        </p>
+      </nav>
+      <main id="doc">loading…</main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+    <script>
+      const doc = document.getElementById('doc');
+      const toc = document.getElementById('toc');
+      const stamp = document.getElementById('stamp');
+      const KEY = 'plan-checkbox:';
+
+      const slug = (s) =>
+        s
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-')
+          .slice(0, 60);
+
+      function renderToc() {
+        toc.innerHTML = '';
+        const heads = doc.querySelectorAll('h1, h2');
+        heads.forEach((h) => {
+          if (!h.id) h.id = slug(h.textContent) || 'sec';
+          const a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent.replace(/\s+/g, ' ').trim();
+          a.className = h.tagName === 'H1' ? 'lvl1' : 'lvl2';
+          a.dataset.id = h.id;
+          toc.appendChild(a);
+        });
+      }
+
+      function wireCheckboxes() {
+        const boxes = [...doc.querySelectorAll('input[type="checkbox"]')];
+        boxes.forEach((box, i) => {
+          const li = box.closest('li');
+          if (li) li.classList.add('task');
+          const saved = localStorage.getItem(KEY + i) === '1';
+          box.checked = saved;
+          box.disabled = false;
+          if (li) li.classList.toggle('done', saved);
+          box.addEventListener('change', () => {
+            localStorage.setItem(KEY + i, box.checked ? '1' : '0');
+            if (li) li.classList.toggle('done', box.checked);
+            updateProgress();
+          });
+        });
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const boxes = [...doc.querySelectorAll('input[type="checkbox"]')];
+        const done = boxes.filter((b) => b.checked).length;
+        document.getElementById('count').textContent = done + ' / ' + boxes.length;
+        document.getElementById('bar').style.width =
+          boxes.length ? (done / boxes.length) * 100 + '%' : '0%';
+      }
+
+      function wireScrollSpy() {
+        const links = [...toc.querySelectorAll('a')];
+        const heads = links.map((a) => document.getElementById(a.dataset.id)).filter(Boolean);
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              links.forEach((l) => l.classList.toggle('active', l.dataset.id === e.target.id));
+              const active = toc.querySelector('a.active');
+              if (active) active.scrollIntoView({ block: 'nearest' });
+            });
+          },
+          { rootMargin: '-60px 0px -75% 0px' },
+        );
+        heads.forEach((h) => io.observe(h));
+      }
+
+      document.getElementById('search').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        toc.querySelectorAll('a').forEach((a) => {
+          a.style.display = !q || a.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      document.getElementById('reload').addEventListener('click', () => load());
+      document.getElementById('reset').addEventListener('click', () => {
+        Object.keys(localStorage)
+          .filter((k) => k.startsWith(KEY))
+          .forEach((k) => localStorage.removeItem(k));
+        load();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          document.getElementById('search').focus();
+        }
+      });
+
+      async function load() {
+        doc.innerHTML = 'loading…';
+        try {
+          const res = await fetch('BUILD-PLAN.md?ts=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          if (!window.marked) throw new Error('markdown renderer unavailable (offline CDN)');
+          doc.innerHTML = window.marked.parse(text, { gfm: true });
+          stamp.textContent =
+            'docs/BUILD-PLAN.md · ' +
+            text.length.toLocaleString('en-US') +
+            ' chars · read ' +
+            new Date().toLocaleTimeString();
+          renderToc();
+          wireCheckboxes();
+          wireScrollSpy();
+        } catch (err) {
+          doc.innerHTML =
+            '<div id="err"><b>Could not load the plan:</b> ' +
+            String(err) +
+            '</div>';
+          stamp.textContent = 'error';
+        }
+      }
+
+      load();
+    </script>
+  </body>
+</html>

@@ -10,7 +10,6 @@ Lokale Planungsdateien (via `.gitignore` ignoriert). Status: offen.
 
 ## Priorisierte Tasks
 
-1. [01-ci-workflow.md](01-ci-workflow.md) — CI-Workflow committen/fixieren + Quality-Job
 2. [05-testdata-hygiene.md](05-testdata-hygiene.md) — Cleanup User/Bio, Shared-State-Verstoß
 3. [06-coverage-gaps.md](06-coverage-gaps.md) — Fehlende UI-/API-Tests
 4. [07-auth-setup.md](07-auth-setup.md) — `loginOrRegister()` robuster machen

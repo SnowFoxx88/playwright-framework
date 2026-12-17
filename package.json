@@ -9,6 +9,8 @@
     "test:api": "playwright test tests/api",
     "test:smoke": "playwright test --grep @smoke",
     "test:headed": "playwright test tests/ui --headed",
+    "test:visual": "playwright test tests/ui/visual",
+    "test:accessibility": "playwright test tests/ui/accessibility",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

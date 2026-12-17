@@ -1,6 +1,6 @@
 import { test, expect } from '@/fixtures/test-fixtures';
 
-test('home page shows the conduit.com banner', async ({ homePage }) => {
+test('home page shows the conduit banner', async ({ homePage }) => {
   await homePage.open();
 
   await expect(homePage.bannerHeading).toBeVisible();

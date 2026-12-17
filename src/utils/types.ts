@@ -1,43 +1,43 @@
-export interface User {
+export type User = {
   email: string;
   username: string;
   bio: string | null;
   image: string | null;
   token: string;
-}
+};
 
-export interface Profile {
+export type Profile = {
   username: string;
   bio: string | null;
   image: string | null;
   following: boolean;
-}
+};
 
-export interface ArticleInput {
+export type ArticleInput = {
   title: string;
   description: string;
   body: string;
   tagList: string[];
-}
+};
 
-export interface Article extends ArticleInput {
+export type Article = ArticleInput & {
   slug: string;
   createdAt: string;
   updatedAt: string;
   favorited: boolean;
   favoritesCount: number;
   author: Profile;
-}
+};
 
-export interface Comment {
+export type Comment = {
   id: number;
   body: string;
   createdAt: string;
   author: Profile;
-}
+};
 
-export interface RegisterInput {
+export type RegisterInput = {
   username: string;
   email: string;
   password: string;
-}
+};

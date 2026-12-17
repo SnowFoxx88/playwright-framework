@@ -12,7 +12,10 @@ Weder `lighthouse` noch `@lhci/cli` installiert; keine Performance-/SEO-/Best-Pr
   {
     "ci": {
       "collect": {
-        "url": ["https://conduit.bondaracademy.com/", "https://conduit.bondaracademy.com/login"],
+        "url": [
+          "https://conduit.com.bondaracademy.com/",
+          "https://conduit.com.bondaracademy.com/login"
+        ],
         "numberOfRuns": 3
       },
       "assert": {

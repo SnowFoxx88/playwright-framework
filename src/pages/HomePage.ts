@@ -8,7 +8,9 @@ export class HomePage {
   readonly articleCards: Locator;
 
   constructor(readonly page: Page) {
-    this.bannerHeading = page.locator('app-layout-header').getByRole('link', { name: 'conduit' });
+    this.bannerHeading = page
+      .locator('app-layout-header')
+      .getByRole('link', { name: 'conduit.com' });
     this.globalFeedTab = page.getByText('Global Feed');
     this.articleCards = page.locator('.article-preview');
   }

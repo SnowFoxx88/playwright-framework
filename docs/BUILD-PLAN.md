@@ -475,7 +475,7 @@ export default defineConfig({
 ```ts
 import { test, expect } from '@playwright/test';
 
-test('home page shows the conduit banner', async ({ page }) => {
+test('home page shows the conduit.com banner', async ({ page }) => {
   await page.goto('/');
 
   await expect(page).toHaveTitle(/Conduit/i);
@@ -979,7 +979,7 @@ import { BasePage } from './BasePage';
 import { Routes } from '@/utils/routes';
 
 export class HomePage extends BasePage {
-  readonly bannerHeading = this.page.getByRole('heading', { level: 1, name: 'conduit' });
+  readonly bannerHeading = this.page.getByRole('heading', { level: 1, name: 'conduit.com' });
   readonly globalFeedTab = this.page.getByText('Global Feed');
   readonly articleCards = this.page.locator('.article-preview');
 
@@ -1149,7 +1149,7 @@ export { expect } from '@playwright/test';
 ```ts
 import { test, expect } from '@/fixtures/test-fixtures';
 
-test('home page shows the conduit banner', async ({ homePage }) => {
+test('home page shows the conduit.com banner', async ({ homePage }) => {
   await homePage.open();
 
   await expect(homePage.bannerHeading).toBeVisible();

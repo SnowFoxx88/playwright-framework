@@ -1,6 +1,6 @@
 import { test, expect } from '@/fixtures/test-fixtures';
 
-test('home page shows the conduit.com banner @a11y', async ({
+test('home page shows the conduit banner @a11y', async ({
   homePage,
   expectNoSeriousViolations,
 }) => {

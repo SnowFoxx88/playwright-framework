@@ -8,3 +8,4 @@ playwright.auth/
 .env.local
 *.local
 # local reading aid for the build plan, not part of the framework
+docs/
